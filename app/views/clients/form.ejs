@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= title %></h1>
+<form method="post" action="/clients<%= person.client_id ? '/' + person.client_id : '' %>" class="card card-body col-lg-7">
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Прізвище</label><input class="form-control" name="last_name" required value="<%= person.last_name || '' %>"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Ім'я</label><input class="form-control" name="first_name" required value="<%= person.first_name || '' %>"></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Телефон</label><input class="form-control" name="phone" required placeholder="+380…" value="<%= person.phone || '' %>"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">E-mail</label><input class="form-control" type="email" name="email" value="<%= person.email || '' %>"></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Дата народження</label><input class="form-control" type="date" name="birth_date" value="<%= person.birth_date || '' %>"></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Закордонний паспорт</label><input class="form-control" name="passport_no" placeholder="AB123456" value="<%= person.passport_no || '' %>"></div>
+  </div>
+  <div><button class="btn btn-primary">Зберегти</button> <a class="btn btn-link" href="/clients">Скасувати</a></div>
+</form>
+<%- include('../partials/footer') %>

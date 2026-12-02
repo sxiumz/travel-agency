@@ -1,0 +1,13 @@
+{
+  "name": "travel-agency",
+  "version": "1.0.0",
+  "description": "Інформаційна система туристичної агенції (курсова робота)",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js" },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

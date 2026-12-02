@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <h1 class="h3 m-0">Бронювання №<%= booking.booking_id %> <%- include('../partials/status', { s: booking.status }) %></h1>
+  <form method="post" action="/bookings/<%= booking.booking_id %>/delete" onsubmit="return confirm('Видалити бронювання?')"><button class="btn btn-outline-danger">Видалити</button></form>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <table class="table bg-white">
+      <tr><th>Клієнт</th><td><a href="/clients/<%= booking.client_id %>"><%= booking.client %></a></td></tr>
+      <tr><th>Тур</th><td><a href="/tours/<%= booking.tour_id %>"><%= booking.tour %></a></td></tr>
+      <tr><th>Дати поїздки</th><td><%= date(booking.start_date) %> – <%= date(booking.end_date) %></td></tr>
+      <tr><th>Кількість осіб</th><td><%= booking.persons %></td></tr>
+      <tr><th>Менеджер</th><td><%= booking.manager %></td></tr>
+      <tr><th>Дата бронювання</th><td><%= date(booking.booking_date) %></td></tr>
+      <tr><th>Вартість</th><td><%= money(booking.total_price) %></td></tr>
+      <tr><th>Сплачено</th><td><%= money(booking.paid) %></td></tr>
+      <tr><th>Заборгованість</th><td class="<%= booking.debt > 0 ? 'text-danger fw-semibold' : '' %>"><%= money(booking.debt) %></td></tr>
+    </table>
+    <form method="post" action="/bookings/<%= booking.booking_id %>/status" class="d-flex gap-2">
+      <select class="form-select" name="status"><% statuses.forEach(s => { %><option <%= booking.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+      <button class="btn btn-outline-primary text-nowrap">Змінити статус</button>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5">Оплати</h2>
+    <table class="table table-sm bg-white">
+      <thead><tr><th>Дата</th><th>Спосіб</th><th class="text-end">Сума</th></tr></thead>
+      <tbody><% payments.forEach(p => { %><tr><td><%= date(p.payment_date) %></td><td><%= p.method %></td><td class="text-end"><%= money(p.amount) %></td></tr><% }) %></tbody>
+    </table>
+    <form method="post" action="/bookings/<%= booking.booking_id %>/payments" class="d-flex gap-2 mb-4">
+      <input class="form-control" type="number" step="0.01" name="amount" placeholder="Сума, ₴" value="<%= booking.debt > 0 ? booking.debt : '' %>" required>
+      <select class="form-select" name="method"><option>картка</option><option>готівка</option><option>переказ</option></select>
+      <button class="btn btn-success text-nowrap">Внести оплату</button>
+    </form>
+    <h2 class="h5">Відгук</h2>
+    <% if (review) { %>
+      <div class="card card-body"><span class="text-warning"><%= '★'.repeat(review.rating) %></span><%= review.comment %></div>
+    <% } else { %>
+      <form method="post" action="/bookings/<%= booking.booking_id %>/review" class="card card-body">
+        <select class="form-select mb-2" name="rating"><% [5,4,3,2,1].forEach(r => { %><option value="<%= r %>"><%= '★'.repeat(r) %></option><% }) %></select>
+        <textarea class="form-control mb-2" name="comment" placeholder="Коментар клієнта"></textarea>
+        <button class="btn btn-outline-primary">Зберегти відгук</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Бронювання</h1>
+  <a class="btn btn-primary" href="/bookings/new">+ Нове бронювання</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-md-3"><select class="form-select" name="status"><option value="">Усі статуси</option>
+    <% statuses.forEach(s => { %><option <%= f.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select></div>
+  <div class="col-md-3"><select class="form-select" name="manager"><option value="">Усі менеджери</option>
+    <% managers.forEach(m => { %><option value="<%= m.employee_id %>" <%= f.manager == m.employee_id ? 'selected' : '' %>><%= m.name %></option><% }) %></select></div>
+  <div class="col-md-3 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" name="debt" value="1" id="d" <%= f.debt ? 'checked' : '' %>><label class="form-check-label" for="d">Лише із заборгованістю</label></div></div>
+  <div class="col-md-2"><button class="btn btn-outline-primary w-100">Фільтр</button></div>
+</form>
+<p class="text-muted small">Записів: <%= bookings.length %></p>
+<table class="table table-hover table-sm bg-white">
+  <thead><tr><th>№</th><th>Дата</th><th>Клієнт</th><th>Тур</th><th>Виїзд</th><th>Осіб</th><th class="text-end">Вартість</th><th class="text-end">Сплачено</th><th>Менеджер</th><th>Статус</th></tr></thead>
+  <tbody>
+  <% bookings.forEach(b => { %>
+    <tr><td><a href="/bookings/<%= b.booking_id %>"><%= b.booking_id %></a></td><td><%= date(b.booking_date) %></td><td><%= b.client %></td><td><%= b.tour %></td>
+        <td><%= date(b.start_date) %></td><td><%= b.persons %></td><td class="text-end"><%= money(b.total_price) %></td><td class="text-end"><%= money(b.paid) %></td>
+        <td><%= b.manager %></td><td><%- include('../partials/status', { s: b.status }) %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

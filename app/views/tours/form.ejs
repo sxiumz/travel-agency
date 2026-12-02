@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= title %></h1>
+<form method="post" action="/tours<%= tour.tour_id ? '/' + tour.tour_id : '' %>" class="card card-body col-lg-8">
+  <div class="mb-3"><label class="form-label">Назва туру</label><input class="form-control" name="title" required maxlength="120" value="<%= tour.title || '' %>"></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Місто</label><select class="form-select" name="city_id" required>
+      <% cities.forEach(c => { %><option value="<%= c.city_id %>" <%= tour.city_id == c.city_id ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Готель</label><select class="form-select" name="hotel_id"><option value="">— без готелю —</option>
+      <% hotels.forEach(h => { %><option value="<%= h.hotel_id %>" <%= tour.hotel_id == h.hotel_id ? 'selected' : '' %>><%= h.name %></option><% }) %></select></div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3"><label class="form-label">Тип</label><select class="form-select" name="tour_type">
+      <% types.forEach(t => { %><option <%= tour.tour_type === t ? 'selected' : '' %>><%= t %></option><% }) %></select></div>
+    <div class="col-md-4 mb-3"><label class="form-label">Тривалість, днів</label><input class="form-control" type="number" name="duration_days" min="1" max="30" required value="<%= tour.duration_days || 7 %>"></div>
+    <div class="col-md-4 mb-3"><label class="form-label">Базова ціна, ₴</label><input class="form-control" type="number" step="100" name="base_price" required value="<%= tour.base_price || '' %>"></div>
+  </div>
+  <div class="mb-3"><label class="form-label">Опис</label><textarea class="form-control" name="description" rows="3"><%= tour.description || '' %></textarea></div>
+  <% if (tour.tour_id) { %><div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="is_active" id="act" <%= tour.is_active ? 'checked' : '' %>><label class="form-check-label" for="act">Тур активний (доступний для продажу)</label></div><% } %>
+  <div><button class="btn btn-primary">Зберегти</button> <a class="btn btn-link" href="/tours">Скасувати</a></div>
+</form>
+<%- include('../partials/footer') %>

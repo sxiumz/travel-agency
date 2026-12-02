@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<h1 class="h3 mb-4">Аналітичні звіти</h1>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h5">Популярні напрямки</h2>
+    <table class="table table-sm bg-white"><thead><tr><th>Країна</th><th class="text-end">Бронювань</th><th class="text-end">Туристів</th><th class="text-end">Виручка</th></tr></thead>
+    <tbody><% destinations.forEach(r => { %><tr><td><%= r.country %></td><td class="text-end"><%= r.bookings %></td><td class="text-end"><%= r.tourists %></td><td class="text-end"><%= money(r.revenue) %></td></tr><% }) %></tbody></table>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5">Ефективність менеджерів (поточний рік)</h2>
+    <table class="table table-sm bg-white"><thead><tr><th>Менеджер</th><th class="text-end">Бронювань</th><th class="text-end">Продажі</th><th class="text-end">Середній чек</th></tr></thead>
+    <tbody><% managers.forEach(r => { %><tr><td><%= r.manager %></td><td class="text-end"><%= r.bookings %></td><td class="text-end"><%= money(r.sales) %></td><td class="text-end"><%= money(r.avg_check) %></td></tr><% }) %></tbody></table>
+    <h2 class="h5 mt-4">Рейтинг турів за відгуками</h2>
+    <table class="table table-sm bg-white"><thead><tr><th>Тур</th><th class="text-end">Відгуків</th><th class="text-end">Оцінка</th></tr></thead>
+    <tbody><% rating.slice(0, 8).forEach(r => { %><tr><td><a href="/tours/<%= r.tour_id %>"><%= r.title %></a></td><td class="text-end"><%= r.reviews %></td><td class="text-end">★ <%= r.rating %></td></tr><% }) %></tbody></table>
+  </div>
+  <div class="col-lg-8">
+    <h2 class="h5">Заборгованість клієнтів</h2>
+    <table class="table table-sm bg-white"><thead><tr><th>№</th><th>Клієнт</th><th>Тур</th><th>Виїзд</th><th class="text-end">Вартість</th><th class="text-end">Сплачено</th><th class="text-end">Борг</th></tr></thead>
+    <tbody><% debtors.forEach(r => { %><tr><td><a href="/bookings/<%= r.booking_id %>"><%= r.booking_id %></a></td><td><%= r.client %></td><td><%= r.tour %></td><td><%= date(r.start_date) %></td><td class="text-end"><%= money(r.total_price) %></td><td class="text-end"><%= money(r.paid) %></td><td class="text-end text-danger"><%= money(r.debt) %></td></tr><% }) %></tbody></table>
+  </div>
+  <div class="col-lg-4">
+    <h2 class="h5">Надходження по місяцях</h2>
+    <table class="table table-sm bg-white"><thead><tr><th>Місяць</th><th class="text-end">Оплат</th><th class="text-end">Сума</th></tr></thead>
+    <tbody><% monthly.forEach(r => { %><tr><td><%= r.month %></td><td class="text-end"><%= r.payments %></td><td class="text-end"><%= money(r.amount) %></td></tr><% }) %></tbody></table>
+  </div>
+</div>
+<%- include('partials/footer') %>

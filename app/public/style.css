@@ -1,0 +1,5 @@
+body { background: #f4f6f9; }
+.bg-brand { background: linear-gradient(90deg, #0b5ea8, #1491c9); }
+.stat { border: 0; border-left: 4px solid #1491c9; }
+table.bg-white th { font-weight: 600; }
+td.text-end, td:nth-child(6) { white-space: nowrap; }

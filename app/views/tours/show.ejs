@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h3 mb-1"><%= tour.title %></h1>
+    <div class="text-muted"><%= tour.country %>, <%= tour.city %> · <%= tour.tour_type %> · <%= tour.duration_days %> днів
+      <% if (tour.hotel) { %>· <%= tour.hotel %> <span class="text-warning"><%= '★'.repeat(tour.stars) %></span> (<%= tour.meal_plan %>)<% } %>
+      <% if (tour.avg_rating) { %>· рейтинг ★ <%= tour.avg_rating %><% } %></div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="/tours/<%= tour.tour_id %>/edit">Редагувати</a>
+    <form method="post" action="/tours/<%= tour.tour_id %>/delete" onsubmit="return confirm('Видалити тур?')"><button class="btn btn-outline-danger">Видалити</button></form>
+  </div>
+</div>
+<p><%= description %></p>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <h2 class="h5">Виїзди</h2>
+    <table class="table table-sm bg-white">
+      <thead><tr><th>Дати</th><th class="text-end">Ціна</th><th class="text-end">Місця (вільно/всього)</th><th class="text-end">Бронювань</th><th></th></tr></thead>
+      <tbody>
+      <% departures.forEach(d => { %>
+        <tr><td><%= date(d.start_date) %> – <%= date(d.end_date) %></td><td class="text-end"><%= money(d.price) %></td>
+            <td class="text-end"><%= d.seats_available %> / <%= d.seats_total %></td><td class="text-end"><%= d.bookings %></td>
+            <td class="text-end"><% if (d.seats_available > 0 && new Date(d.start_date) > new Date()) { %><a class="btn btn-sm btn-success" href="/bookings/new?departure=<%= d.departure_id %>">Забронювати</a><% } %></td></tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <div class="col-lg-4">
+    <h2 class="h5">Додати виїзд</h2>
+    <form method="post" action="/tours/<%= tour.tour_id %>/departures" class="card card-body">
+      <label class="form-label">Дата початку</label><input class="form-control mb-2" type="date" name="start_date" required>
+      <label class="form-label">Кількість місць</label><input class="form-control mb-2" type="number" name="seats_total" min="1" value="20" required>
+      <label class="form-label">Ціна за особу, ₴</label><input class="form-control mb-3" type="number" step="100" name="price" value="<%= tour.base_price %>" required>
+      <button class="btn btn-primary">Додати</button>
+    </form>
+  </div>
+</div>
+<h2 class="h5 mt-4">Відгуки (<%= reviews.length %>)</h2>
+<% reviews.forEach(r => { %>
+  <div class="card card-body mb-2"><div><span class="text-warning"><%= '★'.repeat(r.rating) %></span> <strong><%= r.client %></strong> <span class="text-muted small"><%= date(r.created) %></span></div><%= r.comment %></div>
+<% }) %>
+<%- include('../partials/footer') %>

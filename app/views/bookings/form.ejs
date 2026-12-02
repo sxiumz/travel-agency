@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Нове бронювання</h1>
+<form method="post" action="/bookings" class="card card-body col-lg-8">
+  <div class="mb-3"><label class="form-label">Клієнт</label><select class="form-select" name="client_id" required>
+    <% clients.forEach(c => { %><option value="<%= c.client_id %>" <%= sel.client == c.client_id ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+  <div class="mb-3"><label class="form-label">Виїзд</label><select class="form-select" name="departure_id" required>
+    <% departures.forEach(d => { %><option value="<%= d.departure_id %>" <%= sel.departure == d.departure_id ? 'selected' : '' %>><%= d.title %> — <%= date(d.start_date) %> — <%= money(d.price) %> (вільно <%= d.seats_available %>)</option><% }) %></select></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label">Менеджер</label><select class="form-select" name="employee_id">
+      <% managers.forEach(m => { %><option value="<%= m.employee_id %>"><%= m.name %></option><% }) %></select></div>
+    <div class="col-md-6 mb-3"><label class="form-label">Кількість осіб</label><input class="form-control" type="number" name="persons" min="1" max="10" value="2" required></div>
+  </div>
+  <p class="small text-muted">Вартість розраховується автоматично (тригер БД): ціна виїзду × кількість осіб; вільні місця зменшуються.</p>
+  <div><button class="btn btn-primary">Створити</button> <a class="btn btn-link" href="/bookings">Скасувати</a></div>
+</form>
+<%- include('../partials/footer') %>

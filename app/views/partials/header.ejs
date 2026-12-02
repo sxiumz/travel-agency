@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> — Туристична агенція «Мандрівник»</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand navbar-dark bg-brand mb-4">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="/">✈ Мандрівник</a>
+    <ul class="navbar-nav">
+      <% [['/','Головна'],['/tours','Тури'],['/clients','Клієнти'],['/bookings','Бронювання'],['/reports','Звіти']].forEach(([href, name]) => { %>
+        <li class="nav-item"><a class="nav-link <%= (href === '/' ? path === '/' : path.startsWith(href)) ? 'active' : '' %>" href="<%= href %>"><%= name %></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</nav>
+<main class="container mb-5">
+  <% if (msg) { %><div class="alert alert-success"><%= msg %></div><% } %>
+  <% if (err) { %><div class="alert alert-danger"><strong>Помилка:</strong> <%= err %></div><% } %>

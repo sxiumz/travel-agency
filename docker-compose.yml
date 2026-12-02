@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:15
+    container_name: travel_db
+    environment:
+      POSTGRES_USER: travel_admin
+      POSTGRES_PASSWORD: travel_pass
+      POSTGRES_DB: travel_agency
+    ports:
+      - "5440:5432"
+    volumes:
+      - travel_data:/var/lib/postgresql/data
+      - ./db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./db/02_logic.sql:/docker-entrypoint-initdb.d/02_logic.sql
+      - ./db/03_seed.sql:/docker-entrypoint-initdb.d/03_seed.sql
+      - ./db:/scripts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U travel_admin -d travel_agency"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: ./app
+    container_name: travel_app
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: travel_admin
+      DB_PASSWORD: travel_pass
+      DB_NAME: travel_agency
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  travel_data:

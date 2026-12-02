@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Клієнти</h1>
+  <a class="btn btn-primary" href="/clients/new">+ Новий клієнт</a>
+</div>
+<form class="d-flex gap-2 mb-3" method="get">
+  <input class="form-control" name="q" placeholder="Прізвище, ім'я, телефон або паспорт" value="<%= q %>">
+  <button class="btn btn-outline-primary">Пошук</button>
+</form>
+<table class="table table-hover bg-white">
+  <thead><tr><th>ПІБ</th><th>Телефон</th><th>E-mail</th><th>Паспорт</th><th class="text-end">Поїздок</th><th class="text-end">Сплачено</th></tr></thead>
+  <tbody>
+  <% clients.forEach(c => { %>
+    <tr><td><a href="/clients/<%= c.client_id %>"><%= c.last_name %> <%= c.first_name %></a></td><td><%= c.phone %></td><td><%= c.email || '—' %></td>
+        <td><%= c.passport_no || '—' %></td><td class="text-end"><%= c.trips %></td><td class="text-end"><%= money(c.paid) %></td></tr>
+  <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

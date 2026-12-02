@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 m-0">Каталог турів</h1>
+  <a class="btn btn-primary" href="/tours/new">+ Новий тур</a>
+</div>
+<form class="row g-2 mb-3 card-body bg-white border rounded" method="get">
+  <div class="col-md-3"><input class="form-control" name="q" placeholder="Назва або місто" value="<%= f.q %>"></div>
+  <div class="col-md-2"><select class="form-select" name="country"><option value="">Усі країни</option>
+    <% countries.forEach(c => { %><option value="<%= c.country_id %>" <%= f.country == c.country_id ? 'selected' : '' %>><%= c.name %></option><% }) %></select></div>
+  <div class="col-md-2"><select class="form-select" name="type"><option value="">Усі типи</option>
+    <% types.forEach(t => { %><option <%= f.type === t ? 'selected' : '' %>><%= t %></option><% }) %></select></div>
+  <div class="col-md-2"><input class="form-control" type="number" name="maxPrice" placeholder="Ціна до, ₴" value="<%= f.maxPrice %>"></div>
+  <div class="col-md-2 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" name="onlyFree" value="1" id="of" <%= f.onlyFree ? 'checked' : '' %>><label class="form-check-label" for="of">Є вільні місця</label></div></div>
+  <div class="col-md-1"><button class="btn btn-outline-primary w-100">Пошук</button></div>
+</form>
+<p class="text-muted small">Знайдено турів: <%= tours.length %></p>
+<table class="table table-hover bg-white align-middle">
+  <thead><tr><th>Тур</th><th>Напрямок</th><th>Тип</th><th>Готель</th><th>Днів</th><th>Найближчий виїзд</th><th class="text-end">Ціна</th><th>Рейтинг</th></tr></thead>
+  <tbody>
+  <% tours.forEach(t => { %>
+    <tr class="<%= t.is_active ? '' : 'text-muted' %>">
+      <td><a href="/tours/<%= t.tour_id %>"><%= t.title %></a><% if (!t.is_active) { %> <span class="badge text-bg-secondary">архів</span><% } %></td>
+      <td><%= t.country %>, <%= t.city %></td><td><%= t.tour_type %></td>
+      <td><%= t.hotel || '—' %><% if (t.stars) { %> <span class="text-warning"><%= '★'.repeat(t.stars) %></span><% } %></td>
+      <td><%= t.duration_days %></td>
+      <td><%= t.next_start ? date(t.next_start) + ' (' + t.next_free + ' місць)' : '—' %></td>
+      <td class="text-end"><%= money(t.next_price || t.base_price) %></td>
+      <td><%= t.avg_rating ? '★ ' + t.avg_rating : '—' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>
